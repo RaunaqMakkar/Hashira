@@ -4,7 +4,6 @@ import java.util.*;
 public class ShamirSecretSharing {
     
     public static void main(String[] args) {
-        // Test case 1: Hardcoded data for immediate execution
         System.out.println("=== Test Case 1 ===");
         List<Point> testCase1Points = Arrays.asList(
             new Point(1, convertToDecimal("4", 10)),      // (1, 4)
@@ -16,7 +15,6 @@ public class ShamirSecretSharing {
         BigInteger secret1 = findSecret(testCase1Points, k1);
         System.out.println("Test Case 1 Secret: " + secret1);
         
-        // Test case 2: Hardcoded data for immediate execution
         System.out.println("\n=== Test Case 2 ===");
         List<Point> testCase2Points = Arrays.asList(
             new Point(1, convertToDecimal("13444211440455345511", 6)),
@@ -36,15 +34,12 @@ public class ShamirSecretSharing {
     }
     
     public static BigInteger findSecret(List<Point> allPoints, int k) {
-        // Sort points by x value for consistency
         allPoints.sort(Comparator.comparingInt(p -> p.x));
         
-        // Use first k points for interpolation
         List<Point> selectedPoints = allPoints.subList(0, k);
         
         System.out.println("Using points: " + selectedPoints);
         
-        // Calculate secret using Lagrange interpolation at x = 0
         return lagrangeInterpolation(selectedPoints, 0);
     }
     
@@ -59,7 +54,6 @@ public class ShamirSecretSharing {
             if (Character.isDigit(c)) {
                 digit = c - '0';
             } else {
-                // For bases > 10, handle a-z or A-Z
                 digit = Character.toLowerCase(c) - 'a' + 10;
             }
             
@@ -81,15 +75,14 @@ public class ShamirSecretSharing {
             BigInteger term = points.get(i).y;
             BigInteger numerator = BigInteger.ONE;
             BigInteger denominator = BigInteger.ONE;
-            
+
             for (int j = 0; j < n; j++) {
                 if (i != j) {
                     numerator = numerator.multiply(BigInteger.valueOf(x - points.get(j).x));
                     denominator = denominator.multiply(BigInteger.valueOf(points.get(i).x - points.get(j).x));
                 }
             }
-            
-            // Calculate term * numerator / denominator
+
             term = term.multiply(numerator).divide(denominator);
             result = result.add(term);
         }
